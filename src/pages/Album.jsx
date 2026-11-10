@@ -23,14 +23,14 @@ function Album(){
     const [isOpenFilterOption, setIsOpenFilterOption] = useState(false);
 
     const rarityGroup = {// 필터용
-                LOW : ["C", "U", "R", "RR","RRR", "temp"],
+                RRR : ["C", "U", "R", "RR","RRR", "temp"],
                 AR : ["AR","A","K"],
                 SR : ["SR","ACE","MA"],
                 SAR : ["SAR"],
                 UR : ["UR", "MUR"],
                 PROMO : ["PROMO"],
             }
-    const rarityOption = ["LOW","AR","SR","SAR","UR","PROMO"];
+    const rarityOption = ["RRR","AR","SR","SAR","UR","PROMO"];
     const [checkedRarity, setCheckedRarity] = useState(rarityOption); 
 
     const typeOption = ["pokemon", "non-pokemon"];
@@ -375,7 +375,7 @@ function Album(){
                                             checked={isChecked}
                                             onChange={handleCheckRarity}
                                         />
-                                        {rarity}
+                                        {rarity==="RRR" ? "~RRR" : rarity}
                                     </label>
                                 );
                             })}
@@ -441,7 +441,7 @@ function Album(){
 
 
             <div id="container" className="mx-auto m-[2rem]">
-                <div className="grid mx-[1rem] grid-cols-4 gap-[1rem] lg:grid-cols-6 lg:gap-[1rem]">
+                <div className="grid mx-[1rem] grid-cols-3 gap-[1rem] lg:grid-cols-6 lg:gap-[1rem]">
                     {
                         visibleCards.map((card)=>{
                             const displayCard = {

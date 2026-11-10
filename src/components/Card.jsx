@@ -23,6 +23,7 @@ export default function Card({card,mode,onDeleteCard,onUpdateCard}){
         setIsOpenGradeOption(false);
     }
     
+    const [imgError, setImgError] = useState(false);
 
     return(
         <>
@@ -36,11 +37,19 @@ export default function Card({card,mode,onDeleteCard,onUpdateCard}){
                 ">
                     <Link to={`/cards/${card_id}`} key={id} className="w-full flex justify-center items-center">
                         {/* 카드 이미지 */}
-                        <img
-                            src={image_path}
-                            alt={title}
-                            className={`mt-[0.5rem] w-[80%] ${isDeleted ? deleteDisplay : ""}`}
-                        />
+                        <div className="w-[80%] aspect-[3/4] flex justify-center items-center">
+                            {imgError ? (
+                                <div className="mt-[0.5rem] w-full h-full flex items-center justify-center bg-gray-200">
+                                    이미지 준비중
+                                </div>
+                            ) : (<img
+                                    src={image_path}
+                                    alt={title}
+                                    className={`mt-[0.5rem] w-full h-full ${isDeleted ? deleteDisplay : ""}`}
+                                    onError={()=>setImgError(true)}
+                                />
+                            )}
+                        </div>
                     </Link>
 
                     {/* 팩 이름 + 카드 이름 */}

@@ -1,5 +1,5 @@
 export default function CardPendingListItem({ card, onDelete,onUpdate }) {
-    const languageOption = ["KO", "EN", "JP"];
+    const languageOption = ["KOR", "ENG", "JPN"];
 
     return(
         <>
